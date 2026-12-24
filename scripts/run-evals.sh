@@ -4,9 +4,10 @@
 #
 # Usage:
 #   export ANTHROPIC_API_KEY="your-key-here"
-#   ./scripts/run-evals.sh                    # Run all 30 test cases
+#   ./scripts/run-evals.sh                    # Run every test case
 #   ./scripts/run-evals.sh S01 P01 T01        # Run specific test cases by ID
 #   ./scripts/run-evals.sh --dry-run          # Show prompts without calling API
+#   CLAUDE_MODEL=<model id> ./scripts/run-evals.sh   # Use another model
 #
 # Requirements:
 #   - curl
@@ -20,7 +21,9 @@ set -euo pipefail
 
 EVALS_FILE="evals/test-cases.json"
 SKILL_FILE="SKILL.md"
-MODEL="${CLAUDE_MODEL:-claude-sonnet-4-6}"
+# The default is the model the Access To web apps use for answers a person
+# reads. Set CLAUDE_MODEL to test another one.
+MODEL="${CLAUDE_MODEL:-claude-sonnet-5-6}"
 DRY_RUN=false
 IDS=()
 
